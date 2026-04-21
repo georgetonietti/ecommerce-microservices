@@ -1,0 +1,17 @@
+services:
+  auth-service:
+    build:
+      dockerfile: Dockerfile
+    environment:
+      SECRET: "minha-chave-super-secreta-com-32-bytes"
+      USER_SERVICE_URL: "http://localhost:8082"
+    ports:
+      - "8081:8080"
+    networks:
+      - service-network
+    restart: unless-stopped
+
+
+networks:
+  service-network:
+
